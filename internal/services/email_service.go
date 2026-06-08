@@ -22,7 +22,7 @@ func NewEmailService(host, port, username, password, from string) *EmailService 
 		From:     from,
 	}
 }
-func (s *EmailService) SendEmail(to, subject, body string) error {
+func (s *EmailService) SendWelcomeEmail(toEmail, uName string) error {
 	auth := smtp.PlainAuth("", s.Username, s.Password, s.Host)
 	subject := "Subject: Welcome to TecjGist \n"
 	mime := "MIME-version: 1.0;\nContent-Type: text/html; charset=\"UTF-8\";\n\n"
@@ -32,7 +32,7 @@ func (s *EmailService) SendEmail(to, subject, body string) error {
 		<p>Start exploring or writing your first tech gist today!</p>
 		<br>
 		<p>Cheers,<br>The TechGist Team</p>
-	`, username)
+	`, uName)
 	msg := []byte(subject + mime + body)
 	addr := s.Host + ":" + s.Port
 	err := smtp.SendMail(addr, auth, s.From, []string{toEmail}, msg)

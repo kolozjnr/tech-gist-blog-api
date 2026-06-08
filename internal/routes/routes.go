@@ -12,7 +12,7 @@ import (
 func SetupRoutes(db *sql.DB) *chi.Mux {
 	r := chi.NewRouter()
 	UserRepo := repositories.NewUserRepository(db)
-	UserService := services.NewUserService(UserRepo)
+	UserService := services.NewUserService(UserRepo, nil)
 	UserHandler := handlers.NewUserHandler(UserService)
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Post("/users", UserHandler.CreateUser)
