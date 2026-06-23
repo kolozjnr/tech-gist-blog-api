@@ -40,3 +40,15 @@ func (r *UserRepository) UpdateUser(user *models.User) error {
 	_, err := r.DB.Exec(query, user.Name, user.Email, user.Phone, user.ID)
 	return err
 }
+func (r *UserRepository) GetUserByID(id int) (*models.User, error) {
+	query := `SELECT id, name, email, phone_number FROM users WHERE id = ?`
+	var user models.User
+	err := r.DB.QueryRow(query, id).Scan(&user.ID, &user.Name, &user.Email, &user.Phone)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil // User not found
+		}
+		return nil, err // Some other error occurred
+	}
+	return &user, nil
+}

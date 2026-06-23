@@ -42,3 +42,6 @@ func (s *UserService) CheckPassword(hashedPassword, password string) bool {
 func (s *UserService) UpdateUser(user *models.User) error {
 	return s.UserRepo.UpdateUser(user)
 }
+func (s *UserService) GetUserByID(id int) (*models.User, error) {
+	return s.UserRepo.GetUserByID(id)
+}
